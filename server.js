@@ -80,6 +80,7 @@ router.route('/testcollection')
             res = res.type(req.get('Content-Type'));
         }
         var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
         res.json(o);
     }
     )
@@ -90,9 +91,49 @@ router.route('/testcollection')
             res = res.type(req.get('Content-Type'));
         }
         var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
         res.json(o);
     }
     );
+
+    router.route('/movies')
+    .get((req, res) => {
+        // return status 200, message "GET movies"
+        var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
+        o.status = 200;
+        o.message = "GET movies";
+        res.status(200).json(o);
+    })
+    .post((req, res) => {
+        // return status 200, message "movie saved"
+        var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
+        o.status = 200;
+        o.message = "movie saved";
+        res.status(200).json(o);
+    })
+    .put(authJwtController.isAuthenticated, (req, res) => {
+        // require JWT
+        // return status 200, message "movie updated"
+        var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
+        o.status = 200;
+        o.message = "movie updated";
+        res.status(200).json(o);
+    })
+    .delete(authController.isAuthenticated, (req, res) => {
+        // require Basic Auth
+        // return status 200, message "movie deleted"
+        var o = getJSONObjectForMovieRequirement(req);
+        o.query = req.query;
+        o.status = 200;
+        o.message = "movie deleted";
+        res.status(200).json(o);
+    })
+    .all((req, res) => {
+        res.status(405).send({ message: "HTTP method not supported." });
+    });
     
 app.use('/', router);
 app.listen(process.env.PORT || 8080);
